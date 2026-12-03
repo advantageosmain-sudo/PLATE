@@ -83,7 +83,14 @@ Inspect the repository's manifests and scripts first. Use its actual package man
 
 ## 6. Secrets, privacy, and data handling
 
-- Never commit, print, expose, copy into reports, or transmit passwords, API keys, access tokens, private keys, cookies, session credentials, payment data, or other secrets.
+<!-- coderabbit-ai-generated:v1 -->
+
+<!-- coderabbit-ai-generated-section:v1:f75a7631cb7be653c666ee13b7eb8993b048a69a94616e095214bca50ba06ffd -->
+
+- Never commit, print, expose, disclose, or copy into reports passwords, API keys, access tokens, private keys, cookies, session credentials, payment data, or other secrets.
+- Transmit credentials only when needed to authenticate to a service authorized to receive those credentials, and only over a connection that authenticates the service and encrypts the traffic. Do not transmit credentials elsewhere, or transmit payment data or other non-credential secrets.
+
+<!-- /coderabbit-ai-generated:v1 -->
 - Never read or enumerate secret values unless the task explicitly requires a safe verification that does not reveal them. Prefer checking presence, names, scope, and configuration without retrieving values.
 - Never rotate, revoke, create, or change credentials without explicit human approval for that exact action.
 - Use the repository's existing secret manager and environment-variable contracts. Never hardcode secrets.
