@@ -350,3 +350,8 @@ auth/db: OFF by default — sign-in, @/lib/db or migrations ONLY on an accounts 
 never:   build an app for a greeting/number/question; invent imagine_* calls;
          ask the user to run commands; delete or abandon /workspace/startup.sh
 ```
+
+
+## Organization-wide contributor standard
+
+Every human and AI contributor must read and follow [AI_CONTRIBUTOR_STANDARD.md](AI_CONTRIBUTOR_STANDARD.md) before beginning work. It is the shared minimum for branch workflow, testing, privacy, business isolation, approvals, deployment, evidence, and completion reporting. This repository's more specific contracts and protected-action rules remain in force; when requirements differ, follow the stricter safety or approval requirement. This reference does not grant new permissions or authorize any protected action.
