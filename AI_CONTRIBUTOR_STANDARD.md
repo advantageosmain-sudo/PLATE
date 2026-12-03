@@ -30,12 +30,13 @@ Repository-specific rules may be stricter or more specific. They must not weaken
 
 ## 3. Git workflow
 
-- Never push directly to `main`, `master`, or the repository's protected default branch.
-- AI and autonomous-agent branches must use `agent/<short-slug>`.
-- Human contributor branches should use `feat/<short-slug>` or another repository-approved human prefix.
+- Do not push directly to `main`, `master`, or the repository's protected default branch as the normal workflow. Use a branch and PR.
+- AI and autonomous-agent branches should use `agent/<short-slug>`; human branches should use `feat/<short-slug>` or another repository-approved prefix.
+- If a suitable task branch already exists and its purpose and ownership match, reuse it under its existing name. Do not rename an active branch solely to satisfy the naming convention.
+- A direct default-branch update is an emergency exception only: it requires Michelle's explicit, current approval for the exact repository, change, and reason, and is allowed only when a PR path is genuinely unavailable or would prevent urgent recovery. Record the approval and resulting commit in the repository work log. This exception does not authorize routine direct pushes.
 - Keep one pull request (PR) focused on one concern. Keep changes small and reviewable.
 - A PR must explain **What changed**, **Why**, **What this touches**, **Checks run**, **Risks**, and **Rollback** where relevant.
-- A PR requires an authorized human review and approval before merge. An agent must never approve or merge its own work.
+- A PR requires an authorized human review and approval before merge. An agent must never approve its own work. An agent may perform the merge only after an authorized human has approved the exact current PR head and Michelle has authorized that merge; the agent must verify the head has not changed since approval.
 - Prefer squash merge or rebase when supported by repository policy.
 - Do not force-push, rewrite shared history, or delete branches without explicit authorization.
 - Do not create a new branch if a suitable task branch already exists. Inspect and reuse only when its purpose and ownership match.
@@ -83,16 +84,10 @@ Inspect the repository's manifests and scripts first. Use its actual package man
 
 ## 6. Secrets, privacy, and data handling
 
-<!-- coderabbit-ai-generated:v1 -->
-
-<!-- coderabbit-ai-generated-section:v1:f75a7631cb7be653c666ee13b7eb8993b048a69a94616e095214bca50ba06ffd -->
-
-- Never commit, print, expose, disclose, or copy into reports passwords, API keys, access tokens, private keys, cookies, session credentials, payment data, or other secrets.
-- Transmit credentials only when needed to authenticate to a service authorized to receive those credentials, and only over a connection that authenticates the service and encrypts the traffic. Do not transmit credentials elsewhere, or transmit payment data or other non-credential secrets.
-
-<!-- /coderabbit-ai-generated:v1 -->
-- Never read or enumerate secret values unless the task explicitly requires a safe verification that does not reveal them. Prefer checking presence, names, scope, and configuration without retrieving values.
-- Never rotate, revoke, create, or change credentials without explicit human approval for that exact action.
+- Never commit, print, expose, or disclose passwords, API keys, access tokens, private keys, cookies, session credentials, payment data, or other secrets to unauthorized people or destinations. Never place secret values in logs, reports, commits, screenshots, chat, or public outputs.
+- An agent may retrieve or use a credential only when the task requires authenticated access, the user has authorized that service and action, and the repository's existing secret-manager or environment-variable contract provides the credential. Transmit it only directly to the designated approved service for that authentication step, over that service's supported secure channel. Do not copy it into an unrelated tool, person-facing message, or alternate destination.
+- Prefer checking secret presence, names, scope, and configuration without retrieving values. Never enumerate secret values merely for inspection.
+- Never create, rotate, revoke, or change credentials without explicit human approval for that exact action.
 - Use the repository's existing secret manager and environment-variable contracts. Never hardcode secrets.
 - Do not place customer personal information, health information, financial account details, or private business records in public repositories, issues, logs, screenshots, or test fixtures.
 - Use synthetic or properly anonymized data for tests and examples.
@@ -103,7 +98,11 @@ Inspect the repository's manifests and scripts first. Use its actual package man
 
 A connected account's technical permissions do not equal owner authorization.
 
-Explicit human approval for the exact action, target, scope, and environment is required before an agent:
+A documented standing authorization may cover a recurring workflow without a new approval for every instance, but only when the repository's current owner-approved policy records its exact purpose, scope, allowed actions, target services, eligibility conditions, and required safeguards. Before each run, the workflow must verify that its runtime gates and required approval state are active. Standing authorization does not cover exceptions, altered recipients or targets, changed content outside the approved process, new spending, or actions outside its recorded scope. It may be paused or withdrawn by the owner at any time.
+
+Repository-specific rules may require stricter approval. For example, a local policy requiring approval of each exact customer message or recipient remains controlling for that business even if a different repository has a standing delivery authorization. Do not transfer an authorization or exception between businesses.
+
+Outside a valid, documented standing authorization, explicit human approval for the exact action, target, scope, and environment is required before an agent:
 
 - merges a PR or changes repository access, protection, ownership, or permissions;
 - deploys to production or changes a live service, domain, DNS, or hosting configuration;
@@ -169,7 +168,13 @@ Never say "complete", "live", "sent", "saved", "synced", or "verified" unless th
 - Agents must start with the least access and narrowest scope practical.
 - An agent must not expand its own permissions, delegate beyond the user's authorization, or create another agent to bypass a restriction.
 - A task assigned to one repository does not authorize work in another repository.
-- Human review remains required for protected actions even when an agent has administrator access.
+<!-- coderabbit-ai-generated:v1 -->
+
+<!-- coderabbit-ai-generated-section:v1:d51dd7b70d64b24f9b33826e54b8d0c1c6c9b82d425ad803bd5503004ec7c70a -->
+
+- Administrator access does not remove the human approval requirements in Section 7.
+
+<!-- /coderabbit-ai-generated:v1 -->
 
 ## 12. Repository-specific instructions
 
